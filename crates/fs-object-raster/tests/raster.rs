@@ -58,3 +58,11 @@ fn the_words_are_stable() {
     assert_eq!(RasterProblem::Length.word(), "raster-length");
     assert_eq!(RasterProblem::Empty.to_string(), "raster-empty");
 }
+
+#[test]
+fn debug_never_prints_the_pixel_bytes() {
+    let raster = Raster::new(1, 1, PixelFormat::Rgb8, vec![123, 45, 67]).unwrap();
+    let text = format!("{raster:?}");
+    assert!(text.contains("width") && text.contains("3 bytes"));
+    assert!(!text.contains("123") && !text.contains("45") && !text.contains("67"));
+}

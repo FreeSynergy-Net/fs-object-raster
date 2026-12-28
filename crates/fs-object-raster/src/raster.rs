@@ -4,18 +4,31 @@
 
 use crate::{PixelFormat, RasterProblem};
 
-/// The longest side of a picture, in pixels.
+/// The longest side of a picture, in pixels. The ceilings are compiled in: a caller may check against a LOWER bound of its own, never a higher.
 pub const MAX_SIDE: u32 = 32_768;
 /// The most pixel bytes of one picture (256 MiB): the compiled ceiling every codec shares.
 pub const MAX_BYTES: usize = 256 * 1024 * 1024;
 
-/// A raw picture: pixels row after row, top row first, no padding.
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+/// A raw picture: pixels row after row, top row first, no padding. The colours are sRGB and the alpha is straight (not
+/// premultiplied). `Debug` prints the sizes and the format only, never the pixel bytes (a picture can be a sensitive screenshot of up
+/// to 256 MiB).
+#[derive(Clone, PartialEq, Eq, Hash)]
 pub struct Raster {
     width: u32,
     height: u32,
     format: PixelFormat,
     bytes: Vec<u8>,
+}
+
+impl std::fmt::Debug for Raster {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Raster")
+            .field("width", &self.width)
+            .field("height", &self.height)
+            .field("format", &self.format)
+            .field("bytes", &format_args!("{} bytes", self.bytes.len()))
+            .finish()
+    }
 }
 
 impl Raster {
