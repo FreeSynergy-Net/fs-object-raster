@@ -27,4 +27,4 @@ jobs:
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@73c58b4c70c2da4d1111e963d88ce9434a5d80d7
         with:
           package: fs-object-raster
-          version: "0.1.0"
+          version: "0.1.1-proof.1"
